@@ -1,0 +1,236 @@
+$app-bg: #e0e5ec;
+$primary: #1976d2;
+$primary-hover: #145ca8; // approximate 10% darker
+$danger: #e63946;
+$danger-hover: #c5303c; // approximate 10% darker
+
+.permission-card {
+  background: $app-bg;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 16px;
+  box-shadow: 7px 7px 14px #b8bcc2,
+              -7px -7px 14px #ffffff;
+  transition: all 0.2s ease;
+
+  h2 {
+    margin-top: 1rem;
+    cursor: default;
+    font-weight: 600;
+    color: #444;
+  }
+
+  .collapsible {
+    cursor: pointer;
+    background: $app-bg;
+    padding: 0.5rem 1rem;
+    border-radius: 12px;
+    user-select: none;
+    box-shadow: 4px 4px 8px #b8bcc2,
+                -4px -4px 8px #ffffff;
+    transition: all 0.2s ease;
+
+    &:hover {
+      box-shadow: inset 3px 3px 6px #c8ccd2,
+                  inset -3px -3px 6px #ffffff;
+    }
+  }
+
+  .collapsible-content {
+    margin-top: 0.5rem;
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: $app-bg;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 4px 4px 8px #b8bcc2,
+                  -4px -4px 8px #ffffff;
+
+      th, td {
+        padding: 0.75rem 1rem;
+        text-align: left;
+        border: none;
+        color: #444;
+      }
+
+      th {
+        background: #e0e0e0;
+        font-weight: 600;
+        border-radius: 8px;
+        box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1),
+                    -2px -2px 5px rgba(255, 255, 255, 0.7);
+      }
+
+      tr {
+        transition: all 0.2s ease;
+
+        &:hover {
+          background: #e6ebf0; // lighten($app-bg, 4%)
+          box-shadow: inset 2px 2px 5px #c8ccd2,
+                      inset -2px -2px 5px #ffffff;
+        }
+      }
+    }
+
+    .pagination {
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      span{
+        margin-top: 1rem;
+        padding: 0.4rem 0.8rem;
+        border-radius: 12px;
+        background: $app-bg;
+        color: $primary;
+        font-weight: 600;
+      }
+      button {
+        padding: 0.4rem 0.8rem;
+        border: none;
+        border-radius: 12px;
+        background: $app-bg;
+        color: $primary;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 4px 4px 8px #b8bcc2,
+                    -4px -4px 8px #ffffff;
+        transition: all 0.2s ease;
+
+        &.active {
+          background: $primary;
+          color: #fff;
+          box-shadow: none;
+        }
+
+        &:hover:not(.active) {
+          box-shadow: inset 3px 3px 6px #c8ccd2,
+                      inset -3px -3px 6px #ffffff;
+        }
+
+        &:disabled {
+          color: #999;
+          cursor: not-allowed;
+          box-shadow: none;
+        }
+      }
+
+      span {
+        font-weight: 600;
+        color: #444;
+        display: flex;
+        align-items: center;
+      }
+    }
+  }
+
+  .gallery {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+
+    img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 4px 4px 8px #b8bcc2,
+                  -4px -4px 8px #ffffff;
+      transition: all 0.2s ease;
+
+      &:hover {
+        transform: scale(1.05);
+        box-shadow: inset 3px 3px 6px #c8ccd2,
+                    inset -3px -3px 6px #ffffff;
+      }
+    }
+  }
+
+  button {
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    background: $danger;
+    color: #fff;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 4px 4px 8px rgba(230, 57, 70, 0.3),
+                -4px -4px 8px rgba(255, 255, 255, 0.5);
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: $danger-hover;
+      box-shadow: inset 3px 3px 6px rgba(230, 57, 70, 0.3),
+                  inset -3px -3px 6px rgba(255, 255, 255, 0.5);
+    }
+  }
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+
+  .modal-content {
+    background: $app-bg;
+    padding: 1.5rem;
+    border-radius: 16px;
+    max-width: 90%;
+    max-height: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 7px 7px 14px #b8bcc2,
+                -7px -7px 14px #ffffff;
+
+    img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .download-btn {
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      background: $primary;
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: $primary-hover;
+      }
+    }
+
+    .close-btn {
+      margin-top: 0.5rem;
+      padding: 0.4rem 0.8rem;
+      border: none;
+      background: $danger;
+      color: white;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: $danger-hover;
+      }
+    }
+  }
+}

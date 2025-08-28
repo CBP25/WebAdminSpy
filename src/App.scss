@@ -1,0 +1,197 @@
+$app-bg: #e0e5ec; // soft gray background
+$primary: #1976d2;
+$danger: #e63939;
+
+.app {
+  min-height: 100vh;
+  background: $app-bg;
+  padding: 2rem;
+  font-family: "Poppins", sans-serif; // ✅ updated
+  color: #333;
+
+  h1 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+    color: #444;
+    text-shadow: 1px 1px 2px #fff;
+  }
+
+  .permissions-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: $app-bg;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 7px 7px 14px #b8bcc2,
+                -7px -7px 14px #ffffff;
+
+    th, td {
+      padding: 1rem;
+      text-align: left;
+      border: none;
+      color: #444;
+    }
+
+    th {
+      background: #e0e0e0; // subtle gray
+      font-weight: 600;
+      border-radius: 8px; // soft corners
+      box-shadow: 
+        2px 2px 5px rgba(0, 0, 0, 0.1),  // soft shadow
+        -2px -2px 5px rgba(255, 255, 255, 0.7); // subtle highlight
+      padding: 10px 15px;
+    }
+    
+
+    tr {
+      transition: all 0.2s ease;
+
+      &.clickable-row {
+        cursor: pointer;
+
+        &:hover {
+          background: #e8edf3;
+          box-shadow: inset 2px 2px 5px #c8ccd2,
+                      inset -2px -2px 5px #ffffff;
+        }
+      }
+    }
+  }
+
+  .back-btn {
+    margin-bottom: 1rem;
+    padding: 0.7rem 1.4rem;
+    background: $app-bg;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    color: $primary;
+    cursor: pointer;
+    box-shadow: 5px 5px 10px #b8bcc2,
+                -5px -5px 10px #ffffff;
+    transition: all 0.2s ease;
+
+    &:hover {
+      box-shadow: inset 3px 3px 6px #b8bcc2,
+                  inset -3px -3px 6px #ffffff;
+    }
+  }
+}
+
+.pagination {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+
+  button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 12px;
+    background: $app-bg;
+    color: $primary;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 4px 4px 8px #b8bcc2,
+                -4px -4px 8px #ffffff;
+    transition: all 0.2s ease;
+
+    &:disabled {
+      color: #999;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    &:hover:not(:disabled) {
+      box-shadow: inset 3px 3px 6px #c8ccd2,
+                  inset -3px -3px 6px #ffffff;
+    }
+  }
+
+  span {
+    font-weight: 600;
+    color: #444;
+  }
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  background: $app-bg;
+  box-shadow: 7px 7px 14px #b8bcc2,
+              -7px -7px 14px #ffffff;
+
+  h1 {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #222;
+  }
+
+  .user-greeting {
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    gap: 1rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #555;
+
+    .logout-btn {
+      background: $danger;
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+      box-shadow: 4px 4px 8px rgba(230, 57, 70, 0.3);
+
+      &:hover {
+        background: #c5303c;
+      }
+    }
+  }
+}
+
+// Login page neumorphism
+.login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: $app-bg;
+
+  h1 {
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    color: #333;
+  }
+
+  button {
+    padding: 0.8rem 1.6rem;
+    border: none;
+    border-radius: 12px;
+    background: $app-bg;
+    color: $primary;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 5px 5px 10px #b8bcc2,
+                -5px -5px 10px #ffffff;
+    transition: all 0.2s ease;
+
+    &:hover {
+      box-shadow: inset 3px 3px 6px #c8ccd2,
+                  inset -3px -3px 6px #ffffff;
+    }
+  }
+}
